@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORDISON | TRAFFIC</title>
+<meta name="description" content="Комьюнити по работе с трафиком с 2023 года: теория, практика и ментор.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M7 16h16M16 8l8 8-8 8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--bg2:#0b0b0b;--card:#111;--ac:#fff;--mu:#9a9a9a;--ln:rgba(255,255,255,.12);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ac);color:var(--bg)}:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+a{color:inherit;text-decoration:none}.mono{font-family:'JetBrains Mono',monospace}.mu{color:var(--mu)}.ac{color:var(--ac)}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(8,11,16,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:700 18px 'JetBrains Mono',monospace}.logo b{color:var(--ac)}
+nav.l{display:flex;gap:24px;font-size:14px;color:var(--mu)}nav.l a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:12px;padding:12px 22px;font:600 14px Inter;cursor:pointer;transition:.2s;background:none;color:#fff}
+.btn:active{transform:scale(.98)}.p{background:var(--ac);color:var(--bg)}.p:hover{box-shadow:0 0 30px -4px var(--ac)}
+.g{border-color:rgba(255,255,255,.16)}.g:hover{border-color:var(--ac);color:var(--ac)}.sm{padding:7px 14px;font-size:13px}.dg{border-color:#666;color:#bbb}
+main{padding-top:60px}
+.hero{position:relative;overflow:hidden;padding:90px 0}
+
+.hero .wrap{position:relative;display:grid;gap:40px;grid-template-columns:1.15fr 1fr;align-items:center}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:32px}
+pre{background:var(--bg2);border:1px solid var(--ln);border-radius:16px;padding:22px;font:500 13px/1.9 'JetBrains Mono',monospace;color:#9fb3c8;overflow-x:auto;box-shadow:0 0 80px -30px var(--ac)}
+pre i{display:block;font-style:normal;animation:t .6s steps(28) both;animation-delay:calc(var(--i)*.22s + .3s)}
+@keyframes t{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+section.s{padding:72px 0}.alt{background:var(--bg2)}
+.gr{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:22px;transition:.25s}.card:hover{border-color:rgba(255,255,255,.5)}
+.empty{border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:32px;color:var(--mu)}
+details{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px 22px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px;color:var(--mu)}
+.cta{border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:56px 24px;text-align:center;background:linear-gradient(135deg,var(--card),var(--bg2))}
+footer{border-top:1px solid var(--ln);padding:32px 0;color:var(--mu);font-size:14px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.auth{max-width:420px;margin:50px auto;padding:0 20px}
+label{display:block;font-size:13px;color:var(--mu);margin:14px 0 6px}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;color:#fff;font:inherit}input:focus,textarea:focus,select:focus{border-color:var(--ac);outline:none}
+.err{color:#fff;font-size:14px;margin-top:12px;min-height:20px}.ok{color:var(--ac)}
+.shell{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:28px 0 90px}
+.side{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.side a,.tab a{padding:10px 14px;border-radius:10px;color:var(--mu);font-weight:600;font-size:14px}.side a:hover,.side a.on,.tab a.on{background:var(--card);color:var(--ac)}
+.tab{display:none}
+.bar{height:8px;border-radius:8px;background:var(--bg2);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--ac);transition:width .5s}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:20px;border:1px solid var(--ln);color:var(--mu)}.pill.a{color:var(--ac);border-color:rgba(255,255,255,.5)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--ln)}
+.av{width:48px;height:48px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.vid{aspect-ratio:16/9;width:100%;border:0;border-radius:14px;background:#000}
+.toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ac);color:var(--bg);padding:10px 20px;border-radius:12px;font-weight:600;z-index:99}
+.pre{white-space:pre-wrap}.mt{margin-top:16px}.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){nav.l{display:none}.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0}.shell{grid-template-columns:1fr}.side{display:none}
+.tab{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(16,23,34,.95);backdrop-filter:blur(14px);border-top:1px solid var(--ln);justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.side a,.tab a{display:flex;align-items:center;gap:10px}
+.tab a{flex:1;flex-direction:column;gap:2px;font-size:11px;padding:6px 2px;text-align:center}.ic{font-size:20px;line-height:1}
+@media(max-width:760px){.btn.sm{min-height:42px}.card{padding:18px}.shell{padding:18px 0 110px}h2{margin-bottom:20px}.wrap{padding:0 16px}select{min-height:42px;width:100%!important}.toast{max-width:90%}.row .f{width:100%}.row .f .btn{flex:1}}
+.logo{font:700 24px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase}.logo small{font:600 10px Inter;letter-spacing:.25em;margin-left:8px;color:var(--mu)}
+h1,h2,.num{font-family:Oswald,sans-serif;text-transform:uppercase;font-weight:700;letter-spacing:.01em}
+h1{font-size:clamp(56px,12vw,128px);line-height:.92}h2{font-size:clamp(32px,5vw,52px);line-height:1}
+.num{font-size:44px;opacity:.35;display:block;line-height:1}
+.viz{width:100%;height:auto;max-height:420px}.viz path{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:1.5;stroke-dasharray:4 10;animation:fl 1.6s linear infinite}.viz .out{stroke-opacity:1;stroke-width:8;stroke-dasharray:none;animation:none}.viz polygon{fill:#fff}
+@keyframes fl{to{stroke-dashoffset:-28}}
+.mq{overflow:hidden;border-block:1px solid var(--ln);padding:14px 0;white-space:nowrap;background:#fff;color:#000}.mq div{display:inline-block;animation:mq 30s linear infinite;font:700 22px Oswald,sans-serif;letter-spacing:.1em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{border-radius:6px}.btn{border-radius:6px}.cta{border-radius:8px}
+</style></head><body>
+<header><div class="wrap"><a href="#home" class="logo">ORDISON<small>TRAFFIC</small></a>
+<nav class="l" id="hnav"><a href="#home" data-s="advantages">Преимущества</a><a href="#home" data-s="directions">Направления</a><a href="#home" data-s="program">Программа</a><a href="#home" data-s="faq">FAQ</a></nav>
+<div class="f" id="hauth"></div></div></header>
+<main id="v"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+/* === НАСТРОЙКИ ВЛАДЕЛЬЦА === */
+const MENTORS=[{name:"@Ordison",url:"https://t.me/Ordison"},{name:"@softerrst",url:"https://t.me/softerrst"}];
+const NEWS="https://t.me/Ordison_traffikk",TRAFFIC="https://t.me/+dogHJowFCPA0MGNi",LEARN="https://t.me/+RBpJA-xKcSgzNDRi";
+const K="ordjson_v1",$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>"x"+Math.random().toString(36).slice(2,9);
+/* === КУРС: редактируется здесь. type: "video" или "text"; video — ссылка YouTube; link — внешняя ссылка на мануал.
+   id менять нельзя — по нему сохраняется прогресс. */
+const COURSE={id:"main",title:"Курс ORDISON",desc:"Мануалы и видеоуроки по УБТ.",modules:[
+{id:"mm",title:"Мануалы по УБТ",lessons:[
+{id:"l1",type:"text",title:"Обучение Арбитражу",link:"https://telegra.ph/OBUCHENIE-ARBITRAZHU-12-17",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l2",type:"text",title:"Как заливать трафик",link:"https://telegra.ph/Manual-po-zalivu-trafika-s-TikTok-na-Telegram-kanaly-12-17",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l3",type:"text",title:"Как бороться с 0 просмотрами",link:"https://telegra.ph/kak-borotsya-s-0-prosmotrami-v-TikTok-12-17",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l4",type:"text",title:"Где легче монтировать видео",link:"https://telegra.ph/Gde-luchshe-i-legche-redaktirovat-video-12-17",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l5",type:"text",title:"Трафик из Instagram в тг",link:"https://telegra.ph/Manual-po-perelivu-trafika-iz-Instagram-v-Telegram-12-17",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l6",type:"text",title:"Соц сети для перелива трафика",link:"https://telegra.ph/Soc-seti-dlya-pereliva-trafika-12-17",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l7",type:"text",title:"Подборка лучших нейросетей",link:"https://telegra.ph/Podborka-nejrosetej-12-18",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l8",type:"text",title:"Как прогревать аккаунты",link:"https://telegra.ph/KAK-PROGREVAT-AKKAUNTY-12-18",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l9",type:"text",title:"Со скольких акков работать?",link:"https://telegra.ph/So-skolki-akkauntov-rabotat-i-kak-ih-pravilno-sozdat-12-18",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l10",type:"text",title:"600 просмотров",link:"https://telegra.ph/600-Prosmotrov-12-18",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l11",type:"text",title:"Банворды",link:"https://telegra.ph/Banvordy-12-18",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""},
+{id:"l12",type:"text",title:"Термины",link:"https://telegra.ph/TERMINY-12-18",text:"Мануал по УБТ. Откроется на telegra.ph.",task:""}]},
+{id:"mt0",title:"ТикТок. Основы",lessons:[
+{id:"t1",type:"text",title:"Что такое арбитраж трафика",link:"https://telegra.ph/CHTO-TAKOE-ARBITRAZH-TRAFIKA-05-01",text:"Материал откроется по ссылке.",task:""}]},
+{id:"mt1",title:"ТикТок. Заливка по тематикам",lessons:[
+{id:"t2",type:"text",title:"Как заливать ТЕМКИ?",link:"https://telegra.ph/KAK-ZALIVAT-TEMATIKU-TEMKI-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t3",type:"text",title:"Как заливать АРБИТРАЖ?",link:"https://telegra.ph/KAK-ZALIVAT-TEMATIKU-ARBITRAZH-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t4",type:"text",title:"Как заливать КРИПТУ?",link:"https://telegra.ph/KAK-ZALIVAT-TEMATIKU-KRIPTA-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t5",type:"text",title:"Как заливать ВОРК?",link:"https://telegra.ph/KAK-ZALIVAT-TEMATIKU-VORK-05-02",text:"Материал откроется по ссылке.",task:""},
+{id:"t6",type:"text",title:"Как заливать МОТИВАЦИЮ?",link:"https://telegra.ph/KAK-ZALIVAT-TEMATIKU-MOTIVACIYA-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t7",type:"text",title:"Как заливать ПСИХОЛОГИЮ?",link:"https://telegra.ph/KAK-ZALIVAT-TEMATIKU-PSIHOLOGIYA-05-01",text:"Материал откроется по ссылке.",task:""}]},
+{id:"mt2",title:"ТикТок. Полезное",lessons:[
+{id:"t8",type:"text",title:"Как прогревать аккаунты?",link:"https://telegra.ph/KAK-PROGREVAT-AKKAUNTY-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t9",type:"text",title:"Как подключить бизнес-аккаунт?",link:"https://telegra.ph/Kak-dobavit-ssylku-v-TT-esli-net-1000-podpischikov-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t10",type:"text",title:"Что такое банворды",link:"https://telegra.ph/CHto-takoe-Banvordy-i-kak-ih-obhodit-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t11",type:"text",title:"Уникализация роликов",link:"https://telegra.ph/UNIKALIZACIYA-ROLIKOV-05-02",text:"Материал откроется по ссылке.",task:""},
+{id:"t12",type:"text",title:"Где брать идеи для контента?",link:"https://telegra.ph/Otkuda-brat-idei-dlya-kontenta-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t13",type:"text",title:"Словарь арбитражника",link:"https://telegra.ph/SLEHNG-ARBITRAZHNIKA-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t14",type:"text",title:"Почему Instagram не даёт просмотров?",link:"https://telegra.ph/Pochemu-INSTAGRAM-ne-daet-prosmotry-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t15",type:"text",title:"Изменения в Instagram",link:"https://telegra.ph/Izmenenie-v-Instagram-05-01",text:"Материал откроется по ссылке.",task:""},
+{id:"t16",type:"text",title:"Фишка на миллион (HOOK)",link:"https://telegra.ph/Fishka-na-million-05-01",text:"Материал откроется по ссылке.",task:""}]},
+{id:"mt3",title:"ТикТок. Разное",lessons:[
+{id:"t17",type:"text",title:"Как лить спамом из TikTok",link:"https://telegra.ph/KAK-LIT-SPAMOM-IZ-TIKTOKA-05-02",text:"Материал откроется по ссылке.",task:""},
+{id:"t18",type:"text",title:"Как улучшить конверт на TG-канал",link:"https://telegra.ph/Kak-uluchshit-konvert-na-Telegram-kanal-05-02",text:"Материал откроется по ссылке.",task:""},
+{id:"t19",type:"text",title:"Полезные нейросети",link:"https://telegra.ph/Poleznye-nejro-seti-05-02",text:"Материал откроется по ссылке.",task:""},
+{id:"t20",type:"text",title:"Скачать видео из TikTok (бот)",link:"https://t.me/saveasbot",text:"Материал откроется по ссылке.",task:""},
+{id:"t21",type:"text",title:"Важные скилы в УБТ",link:"https://telegra.ph/Vazhnye-skily-v-UBT-05-02",text:"Материал откроется по ссылке.",task:""}]},
+{id:"mv",title:"Видеоуроки по УБТ",lessons:[
+{id:"v1",type:"video",title:"Обучение Арбитражу трафика",video:"https://youtu.be/zSqqmuHAFX0",text:"",task:""},
+{id:"v2",type:"video",title:"Как заливать трафик",video:"https://youtu.be/huFzDyMIFHc",text:"",task:""},
+{id:"v3",type:"video",title:"Качественное крео",video:"https://youtu.be/GsosoTA70As",text:"",task:""},
+{id:"v4",type:"video",title:"Уникализация видео",video:"https://youtu.be/TBYmk7Hog9o",text:"",task:""}]}]};
+const BOTS=[["Проверка аккаунта на теневой бан","https://t.me/freettcheckbot"],["Уникализатор видео/фото","https://t.me/zuckereye_bot"],["Скачать видео из Pinterest, TikTok, Reels","https://t.me/SaveAsBot"],["Голос для видео","https://t.me/steosvoice_bot"]];
+const AI=[["Jitter","Создание различных анимаций","https://jitter.video/"],["Jibyte","Генератор текста, картинок и т.д.","https://www.jibyte.com/"],["Submagic","Генерирует субтитры в видео","https://www.submagic.co/"],["Adobe Podcast","Улучшает качество звука","https://podcast.adobe.com/"],["Soundly","Тысячи звуковых эффектов","https://getsoundly.com/"],["Clipdrop","Генерирует картинку по запросу","https://clipdrop.co/"],["Munch","Нарезчик видео","https://app.getmunch.com/"]];
+const SB_URL="https://ngxclbybaahmkojkvetn.supabase.co",SB_KEY="sb_publishable_fsBZI7uROsuXxRm-t95y_g_ja4jCOcD";
+let DB=null,U=null,AUTHERR="",S={courses:[COURSE],reviews:[],users:[],ready:false};
+try{DB=supabase.createClient(SB_URL,SB_KEY)}catch(x){AUTHERR="Не загрузилась библиотека базы данных."}
+const me=()=>U;
+const fmt=d=>new Date(d).toLocaleString("ru");
+const mapUser=(p,done,subs,notes)=>({id:p.id,name:p.full_name||p.email,email:p.email,role:p.role,status:p.status,last:p.last_lesson,done:done||[],subs:subs||{},notes:notes||[]});
+async function loadAll(){
+const rv=await DB.from("testimonials").select("*").order("created_at");S.reviews=rv.data||[];
+const{data:{session}}=await DB.auth.getSession();
+if(!session){U=null;S.users=[];return}
+const id=session.user.id;
+const[p,pr,sm,nt]=await Promise.all([DB.from("profiles").select("*").eq("id",id).single(),DB.from("progress").select("lesson_id").eq("user_id",id),DB.from("submissions").select("lesson_id,answer").eq("user_id",id),DB.from("notifications").select("*").eq("user_id",id).order("created_at",{ascending:false})]);
+if(p.error){U=null;throw p.error}
+U=mapUser(p.data,(pr.data||[]).map(x=>x.lesson_id),Object.fromEntries((sm.data||[]).map(x=>[x.lesson_id,x.answer])),(nt.data||[]).map(n=>({id:n.id,t:n.text,at:fmt(n.created_at),read:n.is_read})));
+if(U.role==="admin")await loadUsers();else S.users=[]}
+async function loadUsers(){const[a,b]=await Promise.all([DB.from("profiles").select("*").order("created_at"),DB.from("progress").select("user_id,lesson_id")]);const g={};(b.data||[]).forEach(x=>(g[x.user_id]=g[x.user_id]||[]).push(x.lesson_id));S.users=(a.data||[]).map(p=>mapUser(p,g[p.id]))}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),5000)}
+const allL=c=>c.modules.flatMap(m=>m.lessons);
+const cnt=c=>{const l=allL(c);return l.length+" уроков, "+l.filter(x=>x.type==="video").length+" видео"};
+const pct=(u,c)=>{const l=allL(c);return l.length?Math.round(l.filter(x=>u.done.includes(x.id)).length/l.length*100):0};
+const ok=u=>u&&u.status==="approved";
+
+/* ---------- Главная ---------- */
+const FAQ=[["Нужен ли опыт?","Нет. Программа рассчитана и на новичков, и на тех, у кого есть базовый опыт."],["Как получить доступ к материалам?","Зарегистрируйтесь. Закрытые материалы открываются после одобрения заявки администратором."],["Как связаться с ментором?","Через Telegram — кнопка доступна в кабинете после одобрения."]];
+function home(){const tg=NEWS;
+const card=(a)=>a.map(([t,d])=>`<div class="card"><h3 class="ac">${t}</h3><p class="mu">${d}</p></div>`).join("");
+const rv=S.reviews.length?`<div class="gr">${S.reviews.map(r=>`<figure class="card"><blockquote class="mu">${esc(r.text)}</blockquote><figcaption style="margin-top:12px;font-weight:600">${esc(r.name)}</figcaption></figure>`).join("")}</div>`:`<div class="empty">Здесь появятся реальные кейсы и отзывы учеников. Добавляются в админ-панели.</div>`;
+return`<section class="hero"><div class="wrap"><div><h1>BUILD YOUR<br>TRAFFIC EMPIRE</h1>
+<p class="mu" style="font-size:18px;max-width:480px;margin:22px 0 30px">Обучение переливу трафика от комьюнити, которое работает с 2023 года. Теория, практика и поддержка ментора — с нуля до самостоятельной работы.</p>
+<div class="f"><a class="btn p" href="#register">Начать обучение</a><a class="btn g" href="#home" data-s="advantages">О комьюнити</a></div></div>
+<svg class="viz" viewBox="0 0 400 360" role="img" aria-label="Потоки трафика сходятся в одну точку"><path d="M0,20 C170,20 190,180 290,180"/><path d="M0,60 C170,60 190,180 290,180"/><path d="M0,100 C170,100 190,180 290,180"/><path d="M0,140 C170,140 190,180 290,180"/><path d="M0,180 C170,180 190,180 290,180"/><path d="M0,220 C170,220 190,180 290,180"/><path d="M0,260 C170,260 190,180 290,180"/><path d="M0,300 C170,300 190,180 290,180"/><path d="M0,340 C170,340 190,180 290,180"/><path class="out" d="M290,180 H372"/><polygon points="368,160 400,180 368,200"/></svg></div></section>
+<div class="mq"><div>ТРАФИК → ПЕРЕЛИВ → УБТ → TIKTOK → INSTAGRAM → TELEGRAM → ТРАФИК → ПЕРЕЛИВ → УБТ → TIKTOK → INSTAGRAM → TELEGRAM → </div></div>
+<section class="s" id="advantages"><div class="wrap"><h2>Почему учиться здесь</h2><div class="gr">${card([["Для новичков и практиков","Программа начинается с основ и растёт до самостоятельной работы."],["Теория вместе с практикой","После уроков — задания, которые проверяет команда."],["Ментор рядом","Вопросы по урокам и заданиям — напрямую ментору."],["Комьюнити с 2023 года","Своя команда, ученики и закрытый чат в Telegram."]])}</div></div></section>
+<section class="s alt" id="directions"><div class="wrap"><h2>Направления обучения</h2><div class="gr">${card([["Основы трафика","Термины, источники, логика воронки."],["Практика запуска","Пошаговые задания на реальных инструментах."],["Аналитика","Как читать данные и принимать решения."],["Самостоятельная работа","Собственные процессы и масштабирование."]])}</div></div></section>
+<section class="s"><div class="wrap"><h2>Менторы</h2><div class="gr">${MENTORS.map(m=>`<div class="card"><h3>${esc(m.name)}</h3><p class="mu">Ментор ORDISON</p><a class="btn p sm mt" target="_blank" rel="noopener" href="${m.url}">Написать в Telegram</a></div>`).join("")}</div></div></section>
+<section class="s alt" id="program"><div class="wrap"><h2>Как устроена программа</h2><div class="gr">${[["Старт","Знакомство, инструменты, правила."],["Теория","Видеоуроки и тексты по модулям."],["Практика","Задания с обратной связью."],["Самостоятельность","Работа над своими проектами."]].map(([t,d],i)=>`<div class="card"><span class="num">${i+1}</span><h3>${t}</h3><p class="mu">${d}</p></div>`).join("")}</div></div></section>
+<section class="s"><div class="wrap"><h2>Результаты и отзывы</h2>${rv}</div></section>
+<section class="s alt" id="faq"><div class="wrap"><h2>Частые вопросы</h2>${FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>
+<section class="s"><div class="wrap"><div class="cta"><h2 style="margin-bottom:10px">Присоединяйтесь к комьюнити</h2><p class="mu" style="margin-bottom:24px">Создайте аккаунт — после одобрения заявки откроются материалы.</p><div class="f" style="justify-content:center"><a class="btn p" href="#register">Создать аккаунт</a>${tg?`<a class="btn g" target="_blank" rel="noopener" href="${esc(tg)}">Telegram-комьюнити</a>`:""}</div></div></div></section>
+<footer><div class="wrap"><span class="logo">ORDISON TRAFFIC</span>${tg?`<a class="ac" target="_blank" rel="noopener" href="${esc(tg)}">Telegram</a>`:`<span>Telegram: ссылка не задана</span>`}<span>© ${new Date().getFullYear()}</span></div></footer>`}
+
+/* ---------- Авторизация ---------- */
+function authView(reg){return`<div class="auth card"><h2 style="font-size:28px;margin-bottom:6px">${reg?"Регистрация":"Вход"}</h2>
+<form id="af">${reg?`<label>Имя</label><input name="n" required maxlength="40" autocomplete="name">`:""}<label>Эл. почта</label><input name="e" type="email" required autocomplete="email"><label>Пароль${reg?" (от 8 символов)":""}</label><input name="p" type="password" required minlength="${reg?8:1}" autocomplete="${reg?"new-password":"current-password"}">
+<div class="err" id="er"></div><button class="btn p" style="width:100%;margin-top:8px">${reg?"Создать аккаунт":"Войти"}</button></form>
+<p class="mu mt" style="font-size:14px">${reg?`Уже есть аккаунт? <a class="ac" href="#login">Войти</a>`:`Нет аккаунта? <a class="ac" href="#register">Регистрация</a><br><a class="ac" href="#" data-forgot="1">Забыли пароль?</a>`}</p></div>`}
+function authSubmit(ev,reg){ev.preventDefault();return authGo(ev,reg).catch(x=>{const e=$("#er");if(e)e.textContent="Ошибка: "+(x&&x.message||x)})}
+async function authGo(ev,reg){const f=new FormData(ev.target),e=f.get("e").trim().toLowerCase(),p=f.get("p"),er=$("#er"),btn=ev.target.querySelector("button");btn.disabled=true;er.textContent="";
+try{if(!DB)throw new Error(AUTHERR||"Нет связи с базой");
+if(reg){const r=await DB.auth.signUp({email:e,password:p,options:{data:{full_name:f.get("n").trim().slice(0,40)}}});
+if(r.error){er.textContent=/already/i.test(r.error.message)?"Эта почта уже зарегистрирована.":r.error.message;return}
+if(!r.data.session){er.textContent="Подтвердите почту по письму, затем войдите.";return}}
+else{const r=await DB.auth.signInWithPassword({email:e,password:p});if(r.error){er.textContent="Неверная почта или пароль.";return}}
+await loadAll();
+if(U&&U.status==="blocked"){await DB.auth.signOut();U=null;er.textContent="Аккаунт заблокирован.";return}
+if(location.hash==="#app")route();else location.hash="app"}finally{btn.disabled=false}}
+
+/* ---------- Кабинет ---------- */
+const TABS=[["app","Кабинет"],["courses","Курсы"],["tools","Инструменты"],["notes","Уведомления"]];
+const IC={app:"🏠",courses:"📚",tools:"🧰",notes:"🔔",admin:"⚙️"};
+function shell(r,body){const u=me(),t=[...TABS,...(u.role==="admin"?[["admin","Админ"]]:[])];
+const L=t.map(([h,n])=>`<a href="#${h}" class="${r===h||(h==="courses"&&r.startsWith("lesson-"))?"on":""}"><span class="ic">${IC[h]}</span><span>${n}${h==="notes"&&u.notes.some(x=>!x.read)?" •":""}</span></a>`).join("");
+return`<div class="wrap shell"><aside class="side">${L}<a href="#home">На главную</a><a href="#" data-out="1">Выйти</a></aside><div>${body}</div></div><nav class="tab">${L}</nav>`}
+function locked(){return`<div class="card"><h3>Доступ ожидает одобрения</h3><p class="mu">Администратор проверит заявку и откроет материалы. Вы получите уведомление.</p></div>`}
+function dash(){const u=me(),cs=S.courses,last=u.last&&cs.flatMap(allL).find(l=>l.id===u.last);
+const ini=esc(u.name.slice(0,1).toUpperCase()),st={pending:"На проверке",approved:"Одобрен",rejected:"Отклонён",blocked:"Заблокирован"}[u.status];
+let h=`<div class="f"><div class="av">${ini}</div><div><h2 style="margin:0;font-size:26px">Привет, ${esc(u.name)}</h2><span class="pill ${ok(u)?"a":""}">${st}</span> <span class="pill">${{student:"Ученик",mentor:"Ментор",admin:"Администратор"}[u.role]}</span></div></div><div class="mt"></div>`;
+const out='<div class="mt"><a class="btn g sm" href="#" data-out="1">Выйти из аккаунта</a></div>';if(!ok(u))return h+locked()+out;
+h+=last?`<div class="card"><p class="mu">Продолжить обучение</p><h3>${esc(last.title)}</h3><a class="btn p sm mt" href="#lesson-${last.id}">Открыть урок</a></div>`:"";
+h+=`<h3 class="mt">Мои курсы</h3><div class="gr mt">${cs.map(c=>`<a class="card" href="#courses"><h3>${esc(c.title)}</h3><p class="mu">${cnt(c)} · ${pct(u,c)}% пройдено</p><div class="bar"><i style="width:${pct(u,c)}%"></i></div></a>`).join("")||'<div class="empty">Курсов пока нет.</div>'}</div>`;
+const tasks=cs.flatMap(c=>allL(c)).filter(l=>l.task);
+h+=`<h3 class="mt">Задания</h3><div class="mt">${tasks.map(l=>`<div class="row"><span>${esc(l.title)}</span><span class="pill ${u.subs[l.id]?"a":""}">${u.subs[l.id]?"Сдано":"Не сдано"}</span><a class="btn g sm" href="#lesson-${l.id}">Открыть</a></div>`).join("")||'<p class="mu">Заданий нет.</p>'}</div>`;
+h+=`<div class="card mt"><h3>Связь с ментором</h3><div class="f mt">${MENTORS.map(m=>`<a class="btn p sm" target="_blank" rel="noopener" href="${m.url}">${esc(m.name)}</a>`).join("")}</div></div>`;
+h+=`<div class="card mt"><h3>Комьюнити в Telegram</h3><div class="f mt"><a class="btn g sm" target="_blank" rel="noopener" href="${NEWS}">Новости и контент</a><a class="btn g sm" target="_blank" rel="noopener" href="${TRAFFIC}">Отдел трафика</a><a class="btn g sm" target="_blank" rel="noopener" href="${LEARN}">Обучение и практика</a></div></div>`;return h+out}
+function courses(){const u=me();if(!ok(u))return locked();
+return`<h2>Курсы</h2>`+S.courses.map(c=>`<div class="card mt"><h3>${esc(c.title)}</h3><p class="mu">${esc(c.desc)}</p><div class="bar"><i style="width:${pct(u,c)}%"></i></div>${c.modules.map(m=>`<h4 class="mt">${esc(m.title)}</h4>${m.lessons.map(l=>`<div class="row"><span>${u.done.includes(l.id)?"✓ ":""}${l.type==="video"?"🎬 ":"📄 "}${esc(l.title)}</span><a class="btn g sm" href="#lesson-${l.id}">Открыть</a></div>`).join("")||'<p class="mu">Уроков нет.</p>'}`).join("")||'<p class="mu mt">Модулей нет.</p>'}</div>`).join("")||'<div class="empty">Курсов пока нет.</div>'}
+function tools(){if(!ok(me()))return locked();const L=(u,t)=>`<a class="btn g sm" target="_blank" rel="noopener" href="${u}">${t}</a>`;
+return`<h2>Инструменты</h2><h3 class="mt">Боты для УБТ</h3>${BOTS.map(([t,u])=>`<div class="row"><span>${esc(t)}</span>${L(u,"Открыть в Telegram")}</div>`).join("")}<h3 style="margin-top:32px">Нейросети</h3>${AI.map(([n,d,u])=>`<div class="row"><span><b>${esc(n)}</b> <span class="mu">— ${esc(d)}</span></span>${L(u,"Открыть")}</div>`).join("")}`}
+function ytEmbed(v){const m=v.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);return m?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${m[1]}" allowfullscreen title="Видеоурок"></iframe>`:/\.(mp4|webm)(\?|$)/i.test(v)&&/^https?:/.test(v)?`<video class="vid" controls src="${esc(v)}"></video>`:/^https?:/.test(v)?`<a class="btn g" target="_blank" rel="noopener" href="${esc(v)}">Открыть видео</a>`:""}
+function lesson(id){const u=me();if(!ok(u))return locked();const l=S.courses.flatMap(allL).find(x=>x.id===id);if(!l)return`<div class="empty">Урок не найден.</div>`;const A=S.courses.flatMap(allL),ix=A.findIndex(x=>x.id===id),pv=A[ix-1],nx=A[ix+1];
+if(u.last!==id){u.last=id;DB.from("profiles").update({last_lesson:id}).eq("id",u.id).then(()=>{})}const d=u.done.includes(id);
+return`<a class="mu" href="#courses">← К курсам</a><h2 class="mt">${esc(l.title)}</h2>${l.video?ytEmbed(l.video):l.type==="video"?'<div class="empty">Видео скоро появится.</div>':""}${l.link?`<a class="btn p mt" target="_blank" rel="noopener" href="${esc(l.link)}">Открыть мануал</a>`:""}<p class="pre mt">${esc(l.text)}</p>
+${l.task?`<div class="card mt"><h3>Задание</h3><p class="mu">${esc(l.task)}</p><textarea id="ans" rows="4" maxlength="3000">${esc(u.subs[id]||"")}</textarea><button class="btn g sm mt" data-sub="${id}">Сохранить ответ</button></div>`:""}
+<button class="btn ${d?"g":"p"} mt" data-done="${id}">${d?"Снять отметку «пройдено»":"Отметить как пройденный"}</button>
+<div class="f mt" style="justify-content:space-between">${pv?`<a class="btn g sm" href="#lesson-${pv.id}">← Назад</a>`:"<span></span>"}${nx?`<a class="btn g sm" href="#lesson-${nx.id}">Дальше →</a>`:"<span></span>"}</div>`}
+function notes(){const u=me();const h=`<h2>Уведомления</h2>`+(u.notes.map(n=>`<div class="card mt"><p>${esc(n.t)}</p><span class="mu" style="font-size:13px">${n.at}</span></div>`).join("")||'<div class="empty">Пока ничего нет.</div>');const ids=u.notes.filter(n=>!n.read).map(n=>n.id);u.notes.forEach(n=>n.read=true);if(ids.length)DB.from("notifications").update({is_read:true}).in("id",ids).then(()=>{});return h}
+
+/* ---------- Админка ---------- */
+function admin(){const u=me();if(u.role!=="admin")return`<div class="empty">Нет доступа.</div>`;
+const opt=(a,v)=>a.map(([k,n])=>`<option value="${k}" ${k===v?"selected":""}>${n}</option>`).join("");
+const R=[["student","Ученик"],["mentor","Ментор"]];
+const users=S.users.map(x=>`<div class="row"><div><b>${esc(x.name)}</b> <span class="mu">${esc(x.email)}</span><br><span class="pill">${x.status}</span> <span class="mu" style="font-size:13px">прогресс: ${S.courses.map(c=>pct(x,c)+"%").join(", ")||"—"}</span></div>
+<div class="f">${x.role==="admin"?'<span class="pill a">Админ</span>':`<select data-role="${x.id}" style="width:auto">${opt(R,x.role)}</select>`}
+${x.status!=="approved"?`<button class="btn p sm" data-st="${x.id}:approved">Одобрить</button>`:""}${x.status==="pending"?`<button class="btn g sm" data-st="${x.id}:rejected">Отклонить</button>`:""}
+${x.status==="blocked"?`<button class="btn g sm" data-st="${x.id}:approved">Разблокировать</button>`:x.id!==u.id?`<button class="btn dg sm" data-st="${x.id}:blocked">Блок</button>`:""}
+<button class="btn g sm" data-pw="${x.id}">Сбросить пароль</button></div></div>`).join("");
+const cs=S.courses.map(c=>`<div class="card mt"><div class="row" style="border:0;padding:0"><h3>${esc(c.title)}</h3><button class="btn dg sm" data-delc="${c.id}">Удалить курс</button></div>
+${c.modules.map(m=>`<h4 class="mt">${esc(m.title)} <button class="btn dg sm" data-delm="${c.id}:${m.id}">×</button></h4>${m.lessons.map(l=>`<div class="row"><span>${esc(l.title)}</span><div class="f"><button class="btn g sm" data-edl="${l.id}">Изменить</button><button class="btn dg sm" data-dell="${l.id}">×</button></div></div>`).join("")}<button class="btn g sm mt" data-addl="${m.id}">+ Урок</button>`).join("")}
+<div class="mt"><button class="btn g sm" data-addm="${c.id}">+ Модуль</button></div></div>`).join("");
+const rv=S.reviews.map(r=>`<div class="row"><span>${esc(r.name)}: ${esc(r.text.slice(0,60))}</span><button class="btn dg sm" data-delr="${r.id}">×</button></div>`).join("");
+return`<h2>Админ-панель</h2><h3>Пользователи</h3><div class="mt">${users}</div>
+<div class="card mt"><h3>Курс</h3><p class="mu">Уроки и видео меняются в файле сайта, чтобы их видели все ученики. Пришлите мне материалы в чат — я внесу.</p></div>
+<h3 style="margin-top:36px">Отзывы и кейсы</h3>${rv}<form id="rf" class="card mt"><label>Имя</label><input name="n" required maxlength="40"><label>Текст (реальный отзыв)</label><textarea name="t" rows="3" required maxlength="800"></textarea><button class="btn p sm mt">Добавить на главную</button></form>
+<h3 style="margin-top:36px">Настройки и уведомления</h3><form id="nf" class="card mt"><label>Уведомление всем одобренным ученикам</label><textarea name="t" rows="2" required maxlength="300"></textarea><button class="btn p sm mt">Отправить</button></form>
+`}
+
+/* ---------- Роутер ---------- */
+function route(){const r=(location.hash||"#home").slice(1),u=me();
+if(!S.ready){$("#v").innerHTML='<div class="wrap" style="padding:120px 0"><p class="mu">Загрузка…</p></div>';return}
+$("#hauth").innerHTML=u?`<a class="btn p sm" href="#app">Кабинет</a>`:`<a class="btn g sm" href="#login">Войти</a><a class="btn p sm" href="#register">Регистрация</a>`;
+let h;const gated=["app","courses","tools","notes","admin"].includes(r)||r.startsWith("lesson-");
+if(gated&&(!u||u.status==="blocked")){if(u){DB.auth.signOut();U=null}location.hash="login";return}
+if(r==="login"||r==="register")h=u?(location.hash="app",null):authView(r==="register");
+else if(gated)h=shell(r,r==="app"?dash():r==="courses"?courses():r==="tools"?tools():r==="notes"?notes():r==="admin"?admin():lesson(r.slice(7)));
+else h=home();
+if(h===null)return;$("#v").innerHTML=h;window.scrollTo(0,0);
+const af=$("#af");if(af)af.onsubmit=e=>authSubmit(e,r==="register")}
+addEventListener("hashchange",route);
+
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-s],[data-out],[data-done],[data-sub],[data-st],[data-pw],[data-delc],[data-delm],[data-dell],[data-delr],[data-addl],[data-addm],[data-edl],[data-forgot]");if(!t)return;const D=t.dataset,u=me();
+const again=()=>{route()};
+if(D.s){e.preventDefault();const go=()=>document.getElementById(D.s)?.scrollIntoView({behavior:"smooth"});if((location.hash||"#home")!=="#home"){location.hash="home";setTimeout(go,60)}else go();return}
+if(D.out){e.preventDefault();DB.auth.signOut().then(()=>{U=null;S.users=[];location.hash==="#home"?route():location.hash="home"});return}
+if(D.forgot){e.preventDefault();const m=prompt("Введите вашу почту:");if(m){const r=await DB.auth.resetPasswordForEmail(m.trim().toLowerCase(),{redirectTo:location.origin+location.pathname});toast(r.error?r.error.message:"Письмо со ссылкой для сброса отправлено")}return}
+if(D.done){const i=u.done.indexOf(D.done);const r=i<0?await DB.from("progress").insert({user_id:u.id,lesson_id:D.done}):await DB.from("progress").delete().eq("user_id",u.id).eq("lesson_id",D.done);if(r.error){toast("Ошибка: "+r.error.message);return}i<0?u.done.push(D.done):u.done.splice(i,1);again();return}
+if(D.sub){const v=$("#ans").value;const r=await DB.from("submissions").upsert({user_id:u.id,lesson_id:D.sub,answer:v,updated_at:new Date().toISOString()});if(r.error){toast("Ошибка: "+r.error.message);return}u.subs[D.sub]=v;toast("Ответ сохранён");return}
+if(u?.role!=="admin")return;
+if(D.st){const[id,st]=D.st.split(":"),x=S.users.find(a=>a.id===id);const r=await DB.from("profiles").update({status:st}).eq("id",id);if(r.error){toast("Ошибка: "+r.error.message);return}x.status=st;await DB.from("notifications").insert({user_id:id,text:{approved:"Доступ к материалам открыт.",rejected:"Заявка отклонена.",blocked:"Аккаунт заблокирован."}[st]});again();return}
+if(D.pw){const x=S.users.find(a=>a.id===D.pw);if(!confirm("Отправить "+x.email+" письмо для сброса пароля?"))return;const r=await DB.auth.resetPasswordForEmail(x.email,{redirectTo:location.origin+location.pathname});toast(r.error?r.error.message:"Письмо отправлено");return}
+if(D.delr){const r=await DB.from("testimonials").delete().eq("id",D.delr);if(r.error){toast("Ошибка: "+r.error.message);return}S.reviews=S.reviews.filter(r=>r.id!==D.delr);again();return}});
+document.addEventListener("submit",async e=>{const id=e.target.id,u=me();if(!["rf","nf"].includes(id)||u?.role!=="admin")return;e.preventDefault();const f=new FormData(e.target);
+if(id==="rf"){const r=await DB.from("testimonials").insert({name:f.get("n").trim(),text:f.get("t").trim()}).select().single();if(r.error){toast("Ошибка: "+r.error.message);return}S.reviews.push(r.data)}
+if(id==="nf"){const rows=S.users.filter(x=>ok(x)).map(x=>({user_id:x.id,text:f.get("t").trim()}));if(rows.length){const r=await DB.from("notifications").insert(rows);if(r.error){toast("Ошибка: "+r.error.message);return}}}
+toast("Сохранено");route()});
+document.addEventListener("change",async e=>{const t=e.target;if(t.dataset.role&&me()?.role==="admin"){const x=S.users.find(a=>a.id===t.dataset.role);if(t.value==="admin")return;const r=await DB.from("profiles").update({role:t.value}).eq("id",x.id);if(r.error){toast("Ошибка: "+r.error.message);route();return}x.role=t.value;toast("Роль изменена")}});
+(async()=>{try{if(!DB)throw new Error(AUTHERR);await loadAll()}catch(x){AUTHERR="Нет связи с базой: "+(x&&x.message||x);setTimeout(()=>toast(AUTHERR),400)}S.ready=true;route()})();
+if(DB)DB.auth.onAuthStateChange(async ev=>{if(ev==="PASSWORD_RECOVERY"){const p=prompt("Введите новый пароль (от 8 символов):");if(p&&p.length>=8){const r=await DB.auth.updateUser({password:p});toast(r.error?r.error.message:"Пароль обновлён");await loadAll();route()}}});
+</script></body></html>
